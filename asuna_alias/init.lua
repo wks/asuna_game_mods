@@ -150,3 +150,20 @@ minetest.register_alias_force("naturalbiomes:coconut_slice","everness:coconut_fr
 minetest.register_alias_force("naturalbiomes:coconut","everness:coconut")
 minetest.register_alias_force("naturalbiomes:coconut_trapdoor","everness:trapdoor_bamboo")
 minetest.register_alias_force("naturalbiomes_coconut_door","everness:door_bamboo")
+
+-- Make the Barley from Farming Redo an alias of Barley in x_farming.
+minetest.register_alias_force("farming:barley", "x_farming:barley")
+minetest.register_alias_force("farming:seed_barley", "x_farming:seed_barley")
+
+for i = 1, 8 do
+  minetest.register_alias_force("farming:barley_"..tostring(i), "x_farming:barley_"..tostring(i))
+end
+
+do
+  -- Add a group to "x_farming:barley" to enable some recipies.
+  local groups = table.copy(minetest.registered_items["x_farming:barley"].groups)
+  groups.food_barley = 1
+  minetest.override_item("x_farming:barley", {
+    groups = groups
+  })
+end
