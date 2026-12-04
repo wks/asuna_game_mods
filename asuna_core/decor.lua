@@ -330,6 +330,7 @@ minetest.register_on_mods_loaded(function()
 	})
 
 	-- Special dense flower decor for the Prairie biome
+	local prairie_flowers = cf({ flowers = {"blue","cyan","white","orange","yellow","azalea","azalea_blue","azalea_orange"} }).flowers
 	minetest.register_decoration({
 		name = "asuna_core:prairie_special_flowers",
 		deco_type = "simple",
@@ -339,8 +340,15 @@ minetest.register_on_mods_loaded(function()
 		biomes = {"prairie"},
 		y_max = 31000,
 		y_min = 1,
-		decoration = cf({ flowers = {"blue","cyan","white","orange","yellow","azalea","azalea_blue","azalea_orange"} }).flowers,
+		decoration = prairie_flowers,
 	})
+	-- Apply the same flowers to bonemeal
+	if minetest.get_modpath("bonemeal") then
+		bonemeal:add_deco({
+			-- We place flowers in the positions of grass so that the bonemeal mod will always spawn flowers.
+			{"prairie:prairie_dirt_with_grass", prairie_flowers, prairie_flowers}
+		})
+	end
 
 	-- Special mushroom decor for the Mushroom biome
 	minetest.register_decoration({
