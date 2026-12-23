@@ -2,9 +2,6 @@
 -- and to avoid unknown nodes in existing worlds, the better_farming nodes are
 -- aliased here.
 
-local modname = minetest.get_current_modname()
-local modpath = minetest.get_modpath(modname)
-
 for old,new in pairs({
   adzuki = "x_farming:soybean",
   agave = "air",
@@ -153,5 +150,3 @@ minetest.register_alias_force("naturalbiomes:coconut_slice","everness:coconut_fr
 minetest.register_alias_force("naturalbiomes:coconut","everness:coconut")
 minetest.register_alias_force("naturalbiomes:coconut_trapdoor","everness:trapdoor_bamboo")
 minetest.register_alias_force("naturalbiomes_coconut_door","everness:door_bamboo")
-
-dofile(modpath .. "/crops.lua")
