@@ -38,3 +38,59 @@ core.register_craft({
         { "farming:cotton", "farming:cotton", "farming:cotton" },
     },
 })
+
+-- Kiwi fruit redesign
+do
+    -- Keep both trees, and distinguish their saplings by color.
+    -- We make the Farming Redo sapling yellower.
+    local sapling1_texture_new = "x_farming_kiwi_sapling.png^[hsl:-30:0:0"
+    core.override_item("farming:kiwi_sapling", {
+        tiles = { sapling1_texture_new },
+        inventory_image = sapling1_texture_new,
+        wield_image = sapling1_texture_new,
+    })
+
+    -- Transfer food groups to x_farming:kiwi_fruit
+    farming_interop.transfer_groups("farming:kiwi", "x_farming:kiwi_fruit")
+
+    -- Make the fruit aliases.  "farming:kiwi" grows on trees.
+    core.register_alias_force("farming:kiwi", "x_farming:kiwi")
+
+    local kiwi2_def = core.registered_items["x_farming:kiwi"]
+    local kiwi2_groups_new = table.copy(kiwi2_def.groups)
+    -- Show it in recipies.
+    kiwi2_groups_new.not_in_creative_inventory = nil
+
+    core.override_item("x_farming:kiwi", {
+        groups = kiwi2_groups_new,
+        -- One (whole) Kiwi always drops two (half) Kiwi Fruits.
+        drop = {
+            max_items = 1,
+            items = {
+                {
+                    items = { "x_farming:kiwi_fruit 2" },
+                    rarity = 1,
+                }
+            },
+        },
+    })
+
+    -- Kiwi can be split using cutting board, too.
+    core.register_craft({
+        output = "x_farming:kiwi_fruit 2",
+        type = "shapeless",
+        recipe = { "x_farming:kiwi", "farming:cutting_board" },
+        replacements = { { "farming:cutting_board", "farming:cutting_board" } },
+    })
+
+    -- Two Kiwi Fruits can be combined back to one,
+    -- just in case anyone wants to put a whole Kiwi fruit on the table.
+    core.register_craft({
+        output = "x_farming:kiwi",
+        type = "shapeless",
+        recipe = { "x_farming:kiwi_fruit", "x_farming:kiwi_fruit" },
+    })
+
+    -- Alias Kiwi Wood.
+    core.register_alias_force("farming:kiwi_wood", "x_farming:kiwi_wood")
+end

@@ -11,7 +11,9 @@ local function add_groups(name, groups)
     core.override_item(name, { groups = new_groups })
 end
 
-local function alias_and_transfer_groups(item1, item2)
+farming_interop.add_groups = add_groups
+
+local function transfer_groups(item1, item2)
     local def1 = core.registered_items[item1]
     local def2 = core.registered_items[item2]
 
@@ -27,9 +29,16 @@ local function alias_and_transfer_groups(item1, item2)
         end
     end
     core.override_item(item2, { groups = groups2 })
+end
 
+farming_interop.transfer_groups = transfer_groups
+
+local function alias_and_transfer_groups(item1, item2)
+    transfer_groups(item1, item2)
     core.register_alias_force(item1, item2)
 end
+
+farming_interop.alias_and_transfer_groups = alias_and_transfer_groups
 
 local function full_crop(mod, crop) return string.format("%s:%s", mod, crop) end
 local function full_seed(mod, crop) return string.format("%s:seed_%s", mod, crop) end
@@ -60,15 +69,6 @@ local function alias_crop(mod1, crop1, mod2, crop2, extra)
         end
     end
 end
-
-
--- farming_to_x_farming("barley")
--- farming_to_x_farming("carrot", { aliases = { ["carrot_gold"] = "carrot_golden" } })
--- farming_to_x_farming("potato", { aliases = { ["baked_potato"] = "bakedpotato" } })
--- alias_crop("farming", "coffee_beans", "x_farming", "coffee", {
---     step_prefix1 = "coffee",
--- })
--- farming_to_x_farming("corn")
 
 -- Use a crop from Farming Redo.
 function farming_interop.farming_use(crop)

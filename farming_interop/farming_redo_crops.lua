@@ -17,7 +17,7 @@ farming_interop.farming_use("garlic")
 farming_interop.farming_use("ginger")
 farming_interop.farming_use("grapes")
 farming_interop.farming_use("hemp")
-farming_interop.farming_to_x_farming("kiwi", { full_crop2 = "x_farming:kiwi_fruit", aliases = { kiwi_leaves = "kiwi_leaves", kiwi_sapling = "kiwi_sapling", kiwi_wood = "kiwi_wood" }})
+farming_interop.farming_skip("kiwi") -- Will manually alias.
 farming_interop.farming_use("lettuce")
 farming_interop.farming_skip("melon") -- We will manually alias melons
 farming_interop.farming_use("mint")
