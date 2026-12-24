@@ -24,16 +24,17 @@ for _, entry in ipairs({ "group:food_sugar", "group:food_salt" }) do
     })
 end
 
--- Make a corn-to-seed recipe
-core.register_craft({
-    output = "x_farming:seed_corn",
-    recipe = {{ "x_farming:corn" }},
-})
-
 -- Make X Farming Salt an alias of Farming Redo Salt
 core.register_alias_force("x_farming:salt", "farming:salt")
 
--- TODO: Remove one beetroot soup recipe.
--- TODO: Remove one golden carrot recipe.
--- TODO: Remove one corn to seed recipe.
--- TODO: Remove 4*cotton -> wool recipe.
+-- Conflicting recipe.  cotton * 4 only produces 1 wool, but produces 2 canvas blocks.
+-- We redesign the canvas recipe to consume more cottons, but preserve the per-unit cost.
+core.clear_craft({ output = "x_farming:canvas" })
+core.register_craft({
+    output = "x_farming:canvas 2",
+    recipe = {
+        { "farming:cotton", "farming:cotton", "farming:cotton" },
+        { "farming:cotton", "",               "farming:cotton" },
+        { "farming:cotton", "farming:cotton", "farming:cotton" },
+    },
+})
