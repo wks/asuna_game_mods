@@ -50,29 +50,23 @@ do
         wield_image = sapling1_texture_new,
     })
 
-    -- Transfer food groups to x_farming:kiwi_fruit
+    -- Transfer food groups to x_farming:kiwi_fruit (half fruit)
+    -- so that it can be used as food ingredients.
     farming_interop.transfer_groups("farming:kiwi", "x_farming:kiwi_fruit")
 
-    -- Make the fruit aliases.  "farming:kiwi" grows on trees.
+    -- Make the whole fruits aliases.  "farming:kiwi" grows on trees.
     core.register_alias_force("farming:kiwi", "x_farming:kiwi")
 
     local kiwi2_def = core.registered_items["x_farming:kiwi"]
-    local kiwi2_groups_new = table.copy(kiwi2_def.groups)
-    -- Show it in recipies.
-    kiwi2_groups_new.not_in_creative_inventory = nil
-
     core.override_item("x_farming:kiwi", {
-        groups = kiwi2_groups_new,
-        -- One (whole) Kiwi always drops two (half) Kiwi Fruits.
-        drop = {
-            max_items = 1,
-            items = {
-                {
-                    items = { "x_farming:kiwi_fruit 2" },
-                    rarity = 1,
-                }
-            },
-        },
+        _tt_help = "Cut with Cutting Board",
+        -- Let it appear in the inventory to show recipies and avoid confusion.
+        groups = farming_interop.edit_groups(kiwi2_def.groups, function(groups)
+            groups.not_in_creative_inventory = nil
+        end),
+    }, {
+        -- Now x_farming:kiwi always drops itself.
+        "drop",
     })
 
     -- Kiwi can be split using cutting board, too.
@@ -83,7 +77,7 @@ do
         replacements = { { "farming:cutting_board", "farming:cutting_board" } },
     })
 
-    -- Two Kiwi Fruits can be combined back to one,
+    -- Two half fruits (Kiwi Fruit) can be combined back to a whole fruit (Kiwi),
     -- just in case anyone wants to put a whole Kiwi fruit on the table.
     core.register_craft({
         output = "x_farming:kiwi",
