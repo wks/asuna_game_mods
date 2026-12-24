@@ -126,3 +126,40 @@ do
         recipe = { "x_farming:melon", "default:gold_lump" },
     })
 end
+
+-- Pumpkin redesign
+do
+    -- Make both `farming:pumpkin_8` and `x_farming:pumpkin_fruit` aliases of `x_farming:pumpkin_block`.
+    farming_interop.alias_and_transfer_groups("farming:pumpkin_8", "x_farming:pumpkin_block")
+    core.register_alias_force("x_farming:pumpkin_fruit", "x_farming:pumpkin_block")
+
+    -- `farming:pumpkin` was an alias of `farming:pumpkin_8`.
+    -- It seems that transitive aliases don't work. (Observed in Luanti 5.18.1)
+    -- Without this line, the "Pumpkin Block + Cutting Board -> Pumpkin Slices" recipe won't work.
+    core.register_alias_force("farming:pumpkin", "x_farming:pumpkin_block")
+
+    core.override_item("x_farming:pumpkin_block", {
+        _tt_help = "Use Cutting Board to cut into pumpkin slices."
+    })
+
+    -- Remove the Jack 'O Lantern recipe from Farming Redo.
+    -- We keep two Jack 'O Lanterns, but we let them convert to each other.
+    core.clear_craft({ output = "farming:jackolantern" })
+    core.register_craft({
+        output = "farming:jackolantern",
+        type = "shapeless",
+        recipe = { "x_farming:pumpkin_lantern" },
+    })
+    core.register_craft({
+        output = "x_farming:pumpkin_lantern",
+        type = "shapeless",
+        recipe = { "farming:jackolantern" },
+    })
+
+    local jackolantern_def = core.registered_items["farming:jackolantern"]
+    core.override_item("farming:jackolantern", {
+        groups = farming_interop.edit_groups(jackolantern_def.groups, function(groups)
+            groups.not_in_creative_inventory = nil
+        end),
+    })
+end
