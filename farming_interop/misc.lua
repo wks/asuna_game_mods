@@ -163,3 +163,37 @@ do
         end),
     })
 end
+
+-- Rice
+do
+    -- Rename the seeds.
+    core.override_item("farming:seed_rice", {
+        description = "Upland Rice Seed",
+        _tt_help = "Plant on soil.",
+    })
+    do
+        -- Replace the first line, only.
+        local old_description = core.registered_items["x_farming:seed_rice"].description
+        local parts = old_description:split("\n")
+        local short_desc = "Deepwater Rice Seed"
+        parts[1] = short_desc
+        local new_description = table.concat(parts, "\n")
+        core.override_item("x_farming:seed_rice", {
+            description = new_description,
+            short_description = short_desc,
+        })
+    end
+
+    -- Make Farming Redo's Rice an alias of X Farming's Rice Grains, and transfer food groups.
+    farming_interop.alias_and_transfer_groups("farming:rice", "x_farming:rice_grains")
+
+    -- Let Jungle Grass drop deepwater rice seeds, too.
+    do
+        local junglegrass_def = core.registered_items["default:junglegrass"]
+        local new_drop = table.copy(junglegrass_def.drop)
+        table.insert(new_drop.items, 1, { items = { "x_farming:seed_rice" }, rarity = 8 })
+        core.override_item("default:junglegrass", {
+            drop = new_drop,
+        })
+    end
+end
