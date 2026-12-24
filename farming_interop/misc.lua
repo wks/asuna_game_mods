@@ -94,3 +94,41 @@ do
     -- Alias Kiwi Wood.
     core.register_alias_force("farming:kiwi_wood", "x_farming:kiwi_wood")
 end
+
+-- Melon redesign
+do
+    -- Remove the melon * 9 -> melon_block recipe in X Farming.
+    -- By aliasing, the 1 Melon Block <==> 4 Melon Slices recipies from Farming Redo will take effect.
+    core.clear_craft({
+        recipe = {
+            { "x_farming:melon", "x_farming:melon", "x_farming:melon" },
+            { "x_farming:melon", "x_farming:melon", "x_farming:melon" },
+            { "x_farming:melon", "x_farming:melon", "x_farming:melon" },
+        }
+    })
+
+    -- Make both "farming:melon_8" and "x_farming:melon_fruit" the alias of "x_farming:melon_block".
+    farming_interop.alias_and_transfer_groups("farming:melon_8", "x_farming:melon_block")
+    core.register_alias_force("x_farming:melon_fruit", "x_farming:melon_block")
+
+    -- Alias the melon slices.
+    farming_interop.alias_and_transfer_groups("farming:melon_slice", "x_farming:melon")
+
+    local melon_block_def = core.registered_items["x_farming:melon_block"]
+    core.override_item("x_farming:melon_block", {
+        _tt_help = "Cut with Cutting Board",
+        groups = farming_interop.edit_groups(melon_block_def.groups, function(groups)
+            groups.not_in_creative_inventory = nil
+        end),
+    })
+
+    -- Reduce the Gold cost of the Golden Melon recipe.
+    -- Make it consistent with Golden Carrot.
+    -- Although we have the Researcher mod in Asuna, a Golden Melon is still not worth 8 gold lumps.
+    core.clear_craft({ output = "x_farming:golden_melon" })
+    core.register_craft({
+        output = "x_farming:golden_melon",
+        type = "shapeless",
+        recipe = { "x_farming:melon", "default:gold_lump" },
+    })
+end

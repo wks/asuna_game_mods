@@ -33,6 +33,13 @@ end
 
 farming_interop.transfer_groups = transfer_groups
 
+local function edit_groups(groups, callback)
+    callback(groups)
+    return groups
+end
+
+farming_interop.edit_groups = edit_groups
+
 local function alias_and_transfer_groups(item1, item2)
     transfer_groups(item1, item2)
     core.register_alias_force(item1, item2)
