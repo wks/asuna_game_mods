@@ -39,6 +39,9 @@ core.register_craft({
     },
 })
 
+-- Alias the ropes.
+core.register_alias_force("farming:hemp_rope", "x_farming:rope")
+
 -- Kiwi fruit redesign
 do
     -- Keep both trees, and distinguish their saplings by color.
