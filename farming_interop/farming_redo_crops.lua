@@ -17,9 +17,9 @@ farming_interop.farming_use("garlic")
 farming_interop.farming_use("ginger")
 farming_interop.farming_use("grapes")
 farming_interop.farming_use("hemp")
-farming_interop.farming_skip("kiwi") -- Will manually alias.
+farming_interop.farming_skip("kiwi") -- See misc.lua
 farming_interop.farming_use("lettuce")
-farming_interop.farming_skip("melon") -- We will manually alias melons
+farming_interop.farming_skip("melon") -- See misc.lua
 farming_interop.farming_use("mint")
 farming_interop.farming_use("onion")
 farming_interop.farming_use("parsley")
@@ -27,10 +27,10 @@ farming_interop.farming_use("pea")
 farming_interop.farming_use("pepper")
 farming_interop.farming_use("pineapple")
 farming_interop.farming_to_x_farming("potato", { aliases = { baked_potato = "bakedpotato" }})
-farming_interop.farming_skip("pumpkin") -- We will manually alias pumpkins, too.
+farming_interop.farming_skip("pumpkin") -- See misc.lua
 farming_interop.farming_use("raspberry")
 farming_interop.farming_use("rhubarb")
-farming_interop.farming_use("rice") -- TODO: Make X Farming Rice Grains an alias of Farming Redo Rice.
+farming_interop.farming_use("rice") --  See misc.lua
 farming_interop.farming_to_x_farming("soy", { full_crop1 = "farming:soy_pod", full_crop2 = "x_farming:soybean", aliases = { soy_milk = "bottle_soymilk" } })
 farming_interop.farming_use("spinach")
 farming_interop.farming_to_x_farming("strawberry", { full_crop1 = "ethereal:strawberry" })
