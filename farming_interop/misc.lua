@@ -27,6 +27,9 @@ end
 -- Make X Farming Salt an alias of Farming Redo Salt
 core.register_alias_force("x_farming:salt", "farming:salt")
 
+-- Make X Farming Sugar an alias of Farming Redo Sugar
+core.register_alias_force("x_farming:sugar", "farming:sugar")
+
 -- Conflicting recipe.  cotton * 4 only produces 1 wool, but produces 2 canvas blocks.
 -- We redesign the canvas recipe to consume more cottons, but preserve the per-unit cost.
 core.clear_craft({ output = "x_farming:canvas" })
