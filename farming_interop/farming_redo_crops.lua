@@ -18,7 +18,7 @@ farming_interop.farming_use("garlic")
 farming_interop.farming_use("ginger")
 farming_interop.farming_use("grapes")
 farming_interop.farming_use("hemp")
-farming_interop.farming_skip("kiwi") -- See misc.lua
+farming_interop.farming_skip("kiwi") -- See below, and misc.lua
 farming_interop.farming_use("lettuce")
 farming_interop.farming_skip("melon") -- See misc.lua
 farming_interop.farming_use("mint")
@@ -41,3 +41,6 @@ farming_interop.farming_use("sunflower")
 farming_interop.farming_use("tomato")
 farming_interop.farming_use("vanilla")
 farming_interop.farming_use("wheat")
+
+-- Enable Kiwi tree decoration from Farming Redo.
+farming.asuna.register_kiwi_trees_decoration()
