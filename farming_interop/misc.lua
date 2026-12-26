@@ -30,6 +30,26 @@ core.register_alias_force("x_farming:salt", "farming:salt")
 -- Make X Farming Sugar an alias of Farming Redo Sugar
 core.register_alias_force("x_farming:sugar", "farming:sugar")
 
+-- Bowl aliases.  We use `farming:bowl`.
+do
+    -- X Farming
+    core.register_alias_force("x_farming:bowl", "farming:bowl")
+
+    -- xdecor
+    core.register_on_mods_loaded(function()
+        if core.get_modpath("xdecor") then
+            core.register_alias_force("xdecor:bowl", "farming:bowl")
+        end
+    end)
+
+    -- Override the is_bowl test in X Farming.
+    x_farming.asuna.is_bowl = function(item)
+        return item == "farming:bowl" or
+            item == "x_farming:bowl" or
+            core.get_item_group(item, "xdecor_soup_bowl") == 1
+    end
+end
+
 -- Conflicting recipe.  cotton * 4 only produces 1 wool, but produces 2 canvas blocks.
 -- We redesign the canvas recipe to consume more cottons, but preserve the per-unit cost.
 core.clear_craft({ output = "x_farming:canvas" })
